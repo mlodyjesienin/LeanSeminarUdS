@@ -1,4 +1,6 @@
-import Mathlib.RingTheory.Spectrum.Prime.Topology
+module
+
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 /-! # Some Exercises for Lean + AI Seminar at UdS -/
 
