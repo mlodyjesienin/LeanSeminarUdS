@@ -1,13 +1,16 @@
 # LeanSeminarUdS
 
-## GitHub configuration
+## How to run the project 
 
-To set up your new GitHub repository, follow these steps:
+Assuming Git and Lean is already installed.
 
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
+```sh
+git clone https://github.com/mlodyjesienin/LeanSeminarUdS.git
+cd LeanSeminarUdS
+lake exe cache get
+lake build
+```
 
-After following the steps above, you can remove this section from the README file.
+`lake exe cache get` downloads precompiled mathlib files to speed up the build.
+`lake build` checks the project. The required Lean version is selected automatically
+from `lean-toolchain`.
