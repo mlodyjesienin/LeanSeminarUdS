@@ -2,8 +2,6 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
-/-! # Some Exercises for Lean + AI Seminar at UdS -/
-
 variable {R : Type} [CommRing R]
 
 /--
@@ -26,54 +24,37 @@ theorem existsUnique_restriction (f g : R)
         algebraMap R (Localization.Away g) := by
   sorry
 
+noncomputable def restriction
+    (f g : R)
+    (h : PrimeSpectrum.basicOpen g ≤ PrimeSpectrum.basicOpen f) :
+    Localization.Away f →+* Localization.Away g :=
+  Classical.choose (existsUnique_restriction f g h).exists
+
+theorem restriction_spec
+    (f g : R)
+    (h : PrimeSpectrum.basicOpen g ≤ PrimeSpectrum.basicOpen f) :
+    (restriction f g h).comp
+        (algebraMap R (Localization.Away f)) =
+      algebraMap R (Localization.Away g) := by
+  exact Classical.choose_spec
+    (existsUnique_restriction f g h).exists
 
 /--
-Exercise 3a. A restriction map from R_f to itself is the identity.
+Exercise 3a. Restriction along D(f) ⊆ D(f) is the identity.
 -/
-theorem restriction_self
-    (f : R)
-    (ρ : Localization.Away f →+* Localization.Away f)
-    (hρ :
-      ρ.comp (algebraMap R (Localization.Away f)) =
-        algebraMap R (Localization.Away f)) :
-    ρ = RingHom.id (Localization.Away f) := by
+theorem restriction_self (f : R) :
+    restriction f f le_rfl =
+      RingHom.id (Localization.Away f) := by
   sorry
 
 /--
-Exercise 3b. Restricting from R_f to R_g and then to R_k
-equals restricting directly from R_f to R_k.
+Exercise 3b. Restriction along D(k) ⊆ D(g) ⊆ D(f) agrees with
+restriction along the composite inclusion.
 -/
 theorem restriction_comp
     (f g k : R)
-    (ρfg : Localization.Away f →+* Localization.Away g)
-    (ρgk : Localization.Away g →+* Localization.Away k)
-    (ρfk : Localization.Away f →+* Localization.Away k)
-    (hfg :
-      ρfg.comp (algebraMap R (Localization.Away f)) =
-        algebraMap R (Localization.Away g))
-    (hgk :
-      ρgk.comp (algebraMap R (Localization.Away g)) =
-        algebraMap R (Localization.Away k))
-    (hfk :
-      ρfk.comp (algebraMap R (Localization.Away f)) =
-        algebraMap R (Localization.Away k)) :
-    ρgk.comp ρfg = ρfk := by
-  sorry
-
-/--
-Exercise 3c. Restriction maps in both directions are
-mutually inverse.
--/
-theorem restriction_inverse
-    (f g : R)
-    (ρfg : Localization.Away f →+* Localization.Away g)
-    (ρgf : Localization.Away g →+* Localization.Away f)
-    (hfg :
-      ρfg.comp (algebraMap R (Localization.Away f)) =
-        algebraMap R (Localization.Away g))
-    (hgf :
-      ρgf.comp (algebraMap R (Localization.Away g)) =
-        algebraMap R (Localization.Away f)) :
-    ρgf.comp ρfg = RingHom.id (Localization.Away f) ∧
-      ρfg.comp ρgf = RingHom.id (Localization.Away g) := by
+    (hgf : PrimeSpectrum.basicOpen g ≤ PrimeSpectrum.basicOpen f)
+    (hkg : PrimeSpectrum.basicOpen k ≤ PrimeSpectrum.basicOpen g) :
+    (restriction g k hkg).comp (restriction f g hgf) =
+      restriction f k (le_trans hkg hgf) := by
   sorry
