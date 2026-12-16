@@ -17,3 +17,11 @@ theorem lie (R : Type) [CommRing R] [h : IntegralDomain R] : IsField R := by
     simpa [Nat.card_unique] using h.nontrivial
   have : NoZeroDivisors R := ⟨fun hab => h.no_zero_divisors _ _ hab⟩
   exact Ring.isField_iff_maximal_bot.mpr inferInstance
+
+/- Why does this compile?
+
+The `nontrivial` field is stated using `Nat.card`, which returns a natural number.
+For infinite types, it returns the dummy value `0`, so `2 ≤ Nat.card R` fails.
+Thus, under our definition, there are no infinite integral domains, and every finite
+integral domain is indeed a field.
+-/
